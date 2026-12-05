@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="serene-mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kawi</title>
+  <meta name="description" content="Download the latest Kawi release for Linux (AppImage, tar.gz), Android (arm64-v8a APK), and Windows (Portable ZIP), or build from source.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://kawi.marcelio.web.id/download">
+  <link rel="icon" href="public/assets/icons/favicon.ico" sizes="any">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kawi">
+  <meta property="og:title" content="Download Kawi — Offline EPUB &amp; PDF E-Reader">
+  <meta property="og:description" content="Get Kawi for Linux, Android, and Windows. Completely offline, private, and open source under AGPLv3.">
+  <meta property="og:url" content="https://kawi.marcelio.web.id/download">
+  <meta property="og:image" content="https://kawi.marcelio.web.id/public/assets/images/preview/og-banner.webp">
+  <meta property="og:image:width" content="2528">
+  <meta property="og:image:height" content="1696">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download Kawi">
+  <meta name="twitter:description" content="Download Kawi for Linux, Android, and Windows.">
+  <meta name="twitter:image" content="https://kawi.marcelio.web.id/public/assets/images/preview/og-banner.webp">
+
+  <!-- Synchronous FOIT prevention before first paint -->
+  <script>
+    (function () {
+      var valid = ["serene-mist", "paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
+      try {
+        var saved = localStorage.getItem("kawi-theme");
+        document.documentElement.setAttribute("data-theme", valid.indexOf(saved) !== -1 ? saved : "serene-mist");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "serene-mist");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="public/assets/icons/kawi-logo.svg" alt="Kawi logo" width="28" height="28">
+        <span>Kawi</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="theme-picker">
+          <button type="button" id="theme-menu-btn" class="theme-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme-menu" class="theme-menu" role="menu" aria-label="Color theme" hidden>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="serene-mist" aria-checked="true">Serene Mist</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="false">Paper</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="oled-dark" aria-checked="false">OLED Dark</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-light" aria-checked="false">Cupertino Light</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-dark" aria-checked="false">Cupertino Dark</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-light" aria-checked="false">Gruvbox Light</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-dark" aria-checked="false">Gruvbox Dark</button>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="download.html" aria-current="page">Download</a>
+          <a class="stars-pill" href="https://github.com/marceliodes/kawi" target="_blank" rel="noopener noreferrer" aria-label="View Kawi on GitHub">
+            <span id="github-stars">GitHub &#9733;</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="download-hero">
+      <div class="release-meta">
+        <span id="release-version" class="version-pill">v0.9.0</span>
+        <span id="release-date" class="release-date">Latest testing release</span>
+        <a id="release-notes-link" class="nav-link" href="https://github.com/marceliodes/kawi/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">Release notes &rarr;</a>
+      </div>
+      <h1 class="hero-title" style="text-align: start; margin-inline: 0;">Download Kawi</h1>
+      <p class="hero-lead" style="text-align: start; margin-inline: 0; margin-bottom: 0;">
+        Prebuilt binaries for desktop and mobile. Every release is offline-capable, telemetry-free, and reproducible from source.
+      </p>
+    </section>
+
+    <section aria-label="Platform downloads">
+      <div class="download-grid">
+        <article class="download-card">
+          <div>
+            <h2>Linux</h2>
+            <p>Universal AppImage or portable tarball for x86_64 systems. Includes MuPDF &amp; ONNX Runtime.</p>
+          </div>
+          <div class="download-actions">
+            <a id="asset-linux-appimage" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-linux-x64.AppImage">
+              <span>Download AppImage</span>
+              <span class="asset-meta" id="size-linux-appimage"></span>
+            </a>
+            <a id="asset-linux-targz" class="btn btn-secondary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-linux-x64.tar.gz">
+              <span>Download .tar.gz</span>
+              <span class="asset-meta" id="size-linux-targz"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="download-card">
+          <div>
+            <h2>Android</h2>
+            <p>Signed APK for modern 64-bit ARM devices (<code>arm64-v8a</code>). Android 9+ recommended.</p>
+          </div>
+          <div class="download-actions">
+            <a id="asset-android-apk" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-android-arm64.apk">
+              <span>Download APK (arm64-v8a)</span>
+              <span class="asset-meta" id="size-android-apk"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="download-card">
+          <div>
+            <h2>Windows</h2>
+            <p>Portable <code>.zip</code> archive for Windows 10/11 (x64). Extract and run with no installer required.</p>
+          </div>
+          <div class="download-actions">
+            <a id="asset-windows-zip" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-windows-x64-experimental.zip">
+              <span>Download Portable .zip</span>
+              <span class="asset-meta" id="size-windows-zip"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="verify-box" aria-labelledby="verify-heading">
+      <h2 id="verify-heading">Verify Integrity (SHA-256)</h2>
+      <p>
+        Download <a id="asset-sha256" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> into the same folder as your archive and verify the checksum:
+      </p>
+      <div class="code-row">
+        <code id="sha-command">sha256sum -c SHA256SUMS</code>
+        <button type="button" id="copy-sha-btn" class="btn btn-secondary copy-btn">Copy</button>
+      </div>
+    </section>
+
+    <section class="verify-box" aria-labelledby="source-heading">
+      <h2 id="source-heading">Build from Source</h2>
+      <p>
+        Kawi is built with Flutter, Dart FFI (MuPDF C/C++), and ONNX Runtime. Full build instructions and dependency setup are maintained in the repository.
+      </p>
+      <a class="btn btn-secondary" href="https://github.com/marceliodes/kawi#building-from-source" target="_blank" rel="noopener noreferrer">Read Build Instructions &rarr;</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kawi &middot; Licensed under <a href="https://github.com/marceliodes/kawi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPLv3</a></span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/marceliodes/kawi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://marcelio.web.id" target="_blank" rel="noopener noreferrer">marcelio.web.id</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/download.js" defer></script>
+</body>
+</html>

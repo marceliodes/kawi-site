@@ -1,0 +1,42 @@
+{
+  "kokoro": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 3.95,
+      "text": "Reading should feel intentional, quiet, and completely yours."
+    },
+    {
+      "id": "s2",
+      "start": 4.0,
+      "end": 13.96,
+      "text": "Kawi was built because most digital readers are bloated with accounts, tracking, and distracting interfaces, when all you want is a clean, comfortable page."
+    },
+    {
+      "id": "s3",
+      "start": 14.0,
+      "end": 24.15,
+      "text": "With high fidelity rendering and zero telemetry offline speech synthesis, your books and data remain strictly on your device, exactly where they belong."
+    }
+  ],
+  "piper": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 3.8,
+      "text": "Reading should feel intentional, quiet, and completely yours."
+    },
+    {
+      "id": "s2",
+      "start": 3.9,
+      "end": 12.77,
+      "text": "Kawi was built because most digital readers are bloated with accounts, tracking, and distracting interfaces, when all you want is a clean, comfortable page."
+    },
+    {
+      "id": "s3",
+      "start": 12.9,
+      "end": 21.27,
+      "text": "With high fidelity rendering and zero telemetry offline speech synthesis, your books and data remain strictly on your device, exactly where they belong."
+    }
+  ]
+}

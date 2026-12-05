@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="serene-mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kawi</title>
+  <meta name="description" content="Kawi renders EPUBs and PDFs with precision, paired with completely offline, private neural speech synthesis (Piper &amp; Kokoro). Open source under AGPLv3.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://kawi.marcelio.web.id/">
+  <link rel="icon" href="public/assets/icons/favicon.ico" sizes="any">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kawi">
+  <meta property="og:title" content="Kawi — A modern, offline e-reader built for your daily reading">
+  <meta property="og:description" content="Precision EPUB &amp; PDF rendering paired with completely offline, private neural speech synthesis. Simple, distraction-free, and open source.">
+  <meta property="og:url" content="https://kawi.marcelio.web.id/">
+  <meta property="og:image" content="https://kawi.marcelio.web.id/public/assets/images/preview/og-banner.webp">
+  <meta property="og:image:width" content="2528">
+  <meta property="og:image:height" content="1696">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kawi — Offline EPUB &amp; PDF E-Reader">
+  <meta name="twitter:description" content="Precision EPUB &amp; PDF rendering paired with offline Piper &amp; Kokoro neural TTS.">
+  <meta name="twitter:image" content="https://kawi.marcelio.web.id/public/assets/images/preview/og-banner.webp">
+
+  <!-- Synchronous FOIT prevention before first paint -->
+  <script>
+    (function () {
+      var valid = ["serene-mist", "paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
+      try {
+        var saved = localStorage.getItem("kawi-theme");
+        document.documentElement.setAttribute("data-theme", valid.indexOf(saved) !== -1 ? saved : "serene-mist");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "serene-mist");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="public/assets/icons/kawi-logo.svg" alt="Kawi logo" width="28" height="28">
+        <span>Kawi</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="theme-picker">
+          <button type="button" id="theme-menu-btn" class="theme-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Choose color theme">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme-menu" class="theme-menu" role="menu" aria-label="Color theme" hidden>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="serene-mist" aria-checked="true">Serene Mist</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="false">Paper</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="oled-dark" aria-checked="false">OLED Dark</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-light" aria-checked="false">Cupertino Light</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-dark" aria-checked="false">Cupertino Dark</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-light" aria-checked="false">Gruvbox Light</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-dark" aria-checked="false">Gruvbox Dark</button>
+          </div>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="Reader font family" data-font-switcher>
+          <button type="button" class="segmented-btn" data-font-choice="literata" aria-pressed="true">Literata</button>
+          <button type="button" class="segmented-btn" data-font-choice="inter" aria-pressed="false">Inter</button>
+          <button type="button" class="segmented-btn" data-font-choice="atkinson" aria-pressed="false">Atkinson</button>
+        </div>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="download.html">Download</a>
+          <a class="stars-pill" href="https://github.com/marceliodes/kawi" target="_blank" rel="noopener noreferrer" aria-label="View Kawi on GitHub">
+            <span id="github-stars">GitHub &#9733;</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero container">
+      <h1 class="hero-title">A modern, offline e-reader built for your daily reading.</h1>
+      <p class="hero-lead">
+        Kawi renders EPUBs and PDFs with precision, paired with completely offline, private neural speech synthesis. Simple, distraction-free, and open source.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="download.html">Download Kawi</a>
+        <a class="btn btn-secondary" href="https://github.com/marceliodes/kawi" target="_blank" rel="noopener noreferrer">
+          <span>GitHub Repository</span>
+          <span class="badge-license">AGPLv3</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="reader-section container" aria-labelledby="mini-reader-heading">
+      <h2 id="mini-reader-heading" class="sr-only">Interactive Mini-Reader &amp; Neural TTS Demo</h2>
+      <div class="mini-reader">
+        <div class="mini-reader-bar">
+          <div class="reader-bar-left">
+            <button type="button" id="tts-play-btn" class="play-btn" aria-pressed="false">
+              <span id="tts-play-icon" aria-hidden="true">&#9654;</span>
+              <span id="tts-play-label">Listen</span>
+            </button>
+            <span id="tts-time" class="audio-time" aria-live="off">0:00 / 0:17</span>
+          </div>
+
+          <div class="reader-bar-right">
+            <span class="control-label">Voice:</span>
+            <div class="segmented-control" role="group" aria-label="TTS voice model">
+              <button type="button" class="segmented-btn" data-voice="kokoro" aria-pressed="true">Kokoro</button>
+              <button type="button" class="segmented-btn" data-voice="piper" aria-pressed="false">Piper</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-reader-progress" aria-hidden="true">
+          <div id="tts-progress-fill" class="mini-reader-progress-fill"></div>
+        </div>
+
+        <article id="mini-reader-body" class="mini-reader-body" data-font="literata">
+          <p class="reader-chapter-meta">Interactive Sample &middot; Live Theme &amp; Font</p>
+          <p class="reader-passage" id="tts-passage">
+            <span class="tts-sentence" data-cue-id="s1" tabindex="0">Reading should feel intentional, quiet, and completely yours.</span>
+            <span class="tts-sentence" data-cue-id="s2" tabindex="0">Kawi was built because most digital readers are bloated with accounts, tracking, and distracting interfaces, when all you want is a clean, comfortable page.</span>
+            <span class="tts-sentence" data-cue-id="s3" tabindex="0">With high fidelity rendering and zero telemetry offline speech synthesis, your books and data remain strictly on your device, exactly where they belong.</span>
+          </p>
+        </article>
+
+        <div class="mini-reader-footer">
+          <span>Click Play or any sentence to hear local ONNX speech synthesis.</span>
+          <span>Switch themes or fonts in the header above.</span>
+        </div>
+
+        <audio id="tts-audio" preload="none" src="public/assets/audio/kokoro-tts-compressed.opus"></audio>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="pillars-heading">
+      <div class="section-header">
+        <p class="section-kicker">Architecture</p>
+        <h2 id="pillars-heading" class="section-title">Crafted for quiet focus and complete privacy.</h2>
+        <p class="section-desc">Built from the ground up to keep your library fast, legible, and entirely under your control.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">Dual-Engine Rendering</h3>
+          <p class="pillar-text">
+            Powered by MuPDF via C/C++ FFI for crisp, accurate EPUB reflow and high-fidelity PDF page rendering on both desktop and mobile.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">Private Neural Speech</h3>
+          <p class="pillar-text">
+            Runs Piper and Kokoro voice models locally inside an ONNX Runtime background isolate. Natural read-aloud with sentence tracking and zero cloud calls.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">Local-First Library</h3>
+          <p class="pillar-text">
+            Your shelf, bookmarks, and reading progress live in a local SQLite database via Drift. No accounts, no analytics, and no network permissions required.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="showcase-heading">
+      <div class="showcase-header">
+        <div class="section-header">
+          <p class="section-kicker">Visual Showcase</p>
+          <h2 id="showcase-heading" class="section-title">Consistent across desktop and mobile.</h2>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Platform screenshot view">
+          <button type="button" id="tab-desktop" class="segmented-btn" role="tab" aria-selected="true" aria-controls="panel-desktop">Desktop View</button>
+          <button type="button" id="tab-mobile" class="segmented-btn" role="tab" aria-selected="false" aria-controls="panel-mobile">Mobile View</button>
+        </div>
+      </div>
+
+      <div id="panel-desktop" class="showcase-panel" role="tabpanel" aria-labelledby="tab-desktop">
+        <div class="showcase-grid">
+          <figure class="shot-frame">
+            <img src="public/assets/images/screenshots/screenshot-reader-desktop.webp" alt="Kawi desktop reader view displaying clean book typography" width="1366" height="740" loading="lazy" decoding="async">
+            <figcaption class="shot-caption">Desktop Reader &mdash; distraction-free typography and synced TTS controls.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="public/assets/images/screenshots/screenshot-shelf-desktop.webp" alt="Kawi desktop library shelf view" width="1366" height="740" loading="lazy" decoding="async">
+            <figcaption class="shot-caption">Desktop Shelf &mdash; local EPUB and PDF collection.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="panel-mobile" class="showcase-panel" role="tabpanel" aria-labelledby="tab-mobile" hidden>
+        <div class="showcase-grid showcase-grid--mobile">
+          <figure class="shot-frame">
+            <img src="public/assets/images/screenshots/screenshot-reader-mobile.webp" alt="Kawi mobile reader view on Android" width="1080" height="2408" loading="lazy" decoding="async">
+            <figcaption class="shot-caption">Mobile Reader &mdash; comfortable single-handed reading.</figcaption>
+          </figure>
+          <figure class="shot-frame">
+            <img src="public/assets/images/screenshots/screenshot-shelf-mobile.webp" alt="Kawi mobile library shelf view" width="1080" height="2408" loading="lazy" decoding="async">
+            <figcaption class="shot-caption">Mobile Shelf &mdash; instant offline access to your books.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-label="Support Kawi">
+      <div class="supporter-strip">
+        <p class="supporter-copy">
+          <strong>Kawi is free and open-source software (AGPLv3).</strong> If it makes your daily reading better, consider supporting its development.
+        </p>
+        <div class="kofi-slot">
+          <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+          <script type='text/javascript'>if (typeof kofiwidget2 !== 'undefined') { kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X2C12BVXQT'); kofiwidget2.draw(); }</script>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kawi &middot; Licensed under <a href="https://github.com/marceliodes/kawi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPLv3</a></span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="download.html">Download</a>
+        <a href="https://github.com/marceliodes/kawi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://marcelio.web.id" target="_blank" rel="noopener noreferrer">marcelio.web.id</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
