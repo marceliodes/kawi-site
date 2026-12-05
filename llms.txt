@@ -1,0 +1,26 @@
+# Kawi
+
+> Kawi is an open-source (AGPLv3), offline-first EPUB and PDF e-reader featuring high-fidelity MuPDF rendering, private local neural text-to-speech (Piper and Kokoro via ONNX Runtime) with sentence-level highlighting, and zero telemetry.
+
+## Core Pages
+
+- [Homepage](https://kawi.marcelio.web.id/): Product overview, interactive Kokoro and Piper TTS mini-reader demo, architecture pillars, and desktop/mobile visual showcase.
+- [Download Hub](https://kawi.marcelio.web.id/download): Latest release binaries for Linux, Android, and Windows, SHA-256 checksum verification, and build-from-source instructions.
+
+## Source & Releases
+
+- [GitHub Repository](https://github.com/marceliodes/kawi): Official source code, issue tracker, and build documentation.
+- [Releases](https://github.com/marceliodes/kawi/releases): Prebuilt release artifacts and checksums.
+
+## Key Technical Specs
+
+- **Rendering Engine**: Flutter UI paired with MuPDF via C/C++ FFI for EPUB reflow and PDF page rendering.
+- **Offline Neural TTS**: Local Piper and Kokoro voice synthesis running inside an ONNX Runtime background isolate with real-time sentence highlighting.
+- **Local-First Storage**: SQLite database via Drift for library shelf, bookmarks, and reading progress with zero accounts or cloud telemetry.
+- **Themes & Typography**: 7 reading themes (Serene Mist, Paper, OLED Dark, Cupertino Light, Cupertino Dark, Gruvbox Light, Gruvbox Dark) and self-hosted Literata, Inter, and Atkinson Hyperlegible fonts.
+- **Supported Platforms**: Linux (`.AppImage`, `.tar.gz`), Android (`arm64-v8a` `.apk`), and Windows (portable `.zip`).
+
+## Author & License
+
+- **Author**: Marcelio Desendra Adivio ([marcelio.web.id](https://www.marcelio.web.id))
+- **License**: [GNU Affero General Public License v3.0 (AGPLv3)](https://www.gnu.org/licenses/agpl-3.0.en.html)
