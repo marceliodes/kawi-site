@@ -127,21 +127,22 @@
     });
   }
 
-  // 3. GitHub Stars Pill (with 10-minute sessionStorage cache & graceful fallback)
+  // 3. GitHub Stars Badge (with 30-minute localStorage cache & graceful fallback)
   function initGitHubStars() {
     var starsEl = document.getElementById("github-stars");
     if (!starsEl) return;
 
     function renderStars(count) {
-      starsEl.textContent = "GitHub \u2605 " + count.toLocaleString();
+      starsEl.textContent = "\u2605 " + count.toLocaleString();
     }
 
     var cacheKey = "kawi-gh-stars";
+    var cacheTtlMs = 30 * 60 * 1000;
     try {
-      var cached = sessionStorage.getItem(cacheKey);
+      var cached = localStorage.getItem(cacheKey);
       if (cached) {
         var parsed = JSON.parse(cached);
-        if (parsed && Date.now() - parsed.ts < 600000 && typeof parsed.count === "number") {
+        if (parsed && Date.now() - parsed.ts < cacheTtlMs && typeof parsed.count === "number") {
           renderStars(parsed.count);
           return;
         }
@@ -161,7 +162,7 @@
         if (typeof data.stargazers_count === "number") {
           renderStars(data.stargazers_count);
           try {
-            sessionStorage.setItem(
+            localStorage.setItem(
               cacheKey,
               JSON.stringify({ count: data.stargazers_count, ts: Date.now() })
             );
@@ -171,7 +172,7 @@
         }
       })
       .catch(function () {
-        // Keep graceful "GitHub ★" label on rate-limit or network failure
+        // Silently keep fallback star count on rate-limit or network failure
       });
   }
 

@@ -6,6 +6,7 @@
 
 - [Homepage](https://kawi.marcelio.web.id/): Product overview, interactive Kokoro and Piper TTS mini-reader demo, architecture pillars, and desktop/mobile visual showcase.
 - [Download Hub](https://kawi.marcelio.web.id/download): Latest release binaries for Linux, Android, and Windows, SHA-256 checksum verification, and build-from-source instructions.
+- [FAQ](https://kawi.marcelio.web.id/faq): Answers about privacy, offline Kokoro and Piper neural TTS, supported formats, Linux AppImage setup, and local storage.
 
 ## Source & Releases
 
