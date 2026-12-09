@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="serene-mist">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kawi</title>
   <meta name="description" content="Kawi is an open-source, offline EPUB and PDF e-reader with local neural TTS (Piper &amp; Kokoro) for Linux, Android, and Windows. Zero telemetry.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://kawi.marcelio.web.id/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="public/assets/icons/kawi-logo.svg">
@@ -30,12 +30,14 @@
   <!-- Synchronous FOIT prevention before first paint -->
   <script>
     (function () {
-      var valid = ["serene-mist", "paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
+      var valid = ["paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
       try {
         var saved = localStorage.getItem("kawi-theme");
-        document.documentElement.setAttribute("data-theme", valid.indexOf(saved) !== -1 ? saved : "serene-mist");
+        var theme = valid.indexOf(saved) !== -1 ? saved : "paper";
+        document.documentElement.setAttribute("data-theme", theme);
+        if (saved && theme !== saved) localStorage.removeItem("kawi-theme");
       } catch (e) {
-        document.documentElement.setAttribute("data-theme", "serene-mist");
+        document.documentElement.setAttribute("data-theme", "paper");
       }
     })();
   </script>
@@ -96,20 +98,13 @@
             <span>Theme</span>
           </button>
           <div id="theme-menu" class="theme-menu" role="menu" aria-label="Color theme" hidden>
-            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="serene-mist" aria-checked="true">Serene Mist</button>
-            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="false">Paper</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="true">Paper</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="oled-dark" aria-checked="false">OLED Dark</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-light" aria-checked="false">Cupertino Light</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-dark" aria-checked="false">Cupertino Dark</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-light" aria-checked="false">Gruvbox Light</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-dark" aria-checked="false">Gruvbox Dark</button>
           </div>
-        </div>
-
-        <div class="segmented-control" role="group" aria-label="Reader font family" data-font-switcher>
-          <button type="button" class="segmented-btn" data-font-choice="literata" aria-pressed="true">Literata</button>
-          <button type="button" class="segmented-btn" data-font-choice="inter" aria-pressed="false">Inter</button>
-          <button type="button" class="segmented-btn" data-font-choice="atkinson" aria-pressed="false">Atkinson</button>
         </div>
 
         <nav class="header-nav" aria-label="Primary navigation">
@@ -146,10 +141,20 @@
           </div>
 
           <div class="reader-bar-right">
-            <span class="control-label">Voice:</span>
-            <div class="segmented-control" role="group" aria-label="TTS voice model">
-              <button type="button" class="segmented-btn" data-voice="kokoro" aria-pressed="true">Kokoro</button>
-              <button type="button" class="segmented-btn" data-voice="piper" aria-pressed="false">Piper</button>
+            <div class="control-group">
+              <span class="control-label">Voice:</span>
+              <div class="segmented-control" role="group" aria-label="TTS voice model">
+                <button type="button" class="segmented-btn" data-voice="kokoro" aria-pressed="true">Kokoro</button>
+                <button type="button" class="segmented-btn" data-voice="piper" aria-pressed="false">Piper</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Font:</span>
+              <div class="segmented-control" role="group" aria-label="Reader font family" data-font-switcher>
+                <button type="button" class="segmented-btn" data-font-choice="literata" aria-pressed="true">Literata</button>
+                <button type="button" class="segmented-btn" data-font-choice="inter" aria-pressed="false">Inter</button>
+                <button type="button" class="segmented-btn" data-font-choice="atkinson" aria-pressed="false">Atkinson</button>
+              </div>
             </div>
           </div>
         </div>
@@ -169,7 +174,7 @@
 
         <div class="mini-reader-footer">
           <span>Click Play or any sentence to hear local ONNX speech synthesis.</span>
-          <span>Switch themes or fonts in the header above.</span>
+          <span>Switch fonts in the toolbar above or themes in the header.</span>
         </div>
 
         <audio id="tts-audio" preload="none" src="public/assets/audio/kokoro-tts-compressed.opus"></audio>

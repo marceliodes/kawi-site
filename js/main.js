@@ -2,7 +2,6 @@
   "use strict";
 
   var VALID_THEMES = [
-    "serene-mist",
     "paper",
     "oled-dark",
     "cupertino-light",
@@ -50,8 +49,11 @@
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    var current = document.documentElement.getAttribute("data-theme") || "serene-mist";
-    if (VALID_THEMES.indexOf(current) === -1) current = "serene-mist";
+    var current = document.documentElement.getAttribute("data-theme") || "paper";
+    if (VALID_THEMES.indexOf(current) === -1) {
+      current = "paper";
+      document.documentElement.setAttribute("data-theme", current);
+    }
     syncActive(current);
 
     trigger.addEventListener("click", function (e) {

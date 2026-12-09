@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="serene-mist">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy &amp; Licensing | Kawi</title>
   <meta name="description" content="How Kawi and kawi.marcelio.web.id handle your data, third-party services, and open-source licenses.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://kawi.marcelio.web.id/privacy">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/public/assets/icons/kawi-logo.svg">
@@ -30,12 +30,14 @@
   <!-- Synchronous FOIT prevention before first paint -->
   <script>
     (function () {
-      var valid = ["serene-mist", "paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
+      var valid = ["paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
       try {
         var saved = localStorage.getItem("kawi-theme");
-        document.documentElement.setAttribute("data-theme", valid.indexOf(saved) !== -1 ? saved : "serene-mist");
+        var theme = valid.indexOf(saved) !== -1 ? saved : "paper";
+        document.documentElement.setAttribute("data-theme", theme);
+        if (saved && theme !== saved) localStorage.removeItem("kawi-theme");
       } catch (e) {
-        document.documentElement.setAttribute("data-theme", "serene-mist");
+        document.documentElement.setAttribute("data-theme", "paper");
       }
     })();
   </script>
@@ -63,8 +65,7 @@
             <span>Theme</span>
           </button>
           <div id="theme-menu" class="theme-menu" role="menu" aria-label="Color theme" hidden>
-            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="serene-mist" aria-checked="true">Serene Mist</button>
-            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="false">Paper</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="paper" aria-checked="true">Paper</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="oled-dark" aria-checked="false">OLED Dark</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-light" aria-checked="false">Cupertino Light</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-dark" aria-checked="false">Cupertino Dark</button>

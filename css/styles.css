@@ -3,36 +3,9 @@
    ========================================================================== */
 
 :root,
-:root[data-theme="serene-mist"] {
-  color-scheme: light;
-  --bg-page: #FAFBFD;
-  --bg-gradient:
-    radial-gradient(60% 45% at 15% 0%, rgba(185, 216, 255, 0.42) 0%, transparent 70%),
-    radial-gradient(50% 40% at 85% 5%, rgba(216, 197, 255, 0.35) 0%, transparent 70%),
-    radial-gradient(55% 45% at 50% 25%, rgba(216, 248, 231, 0.32) 0%, transparent 75%);
-  --bg-surface: #FFFFFF;
-  --bg-surface-muted: #F0F3F8;
-  --bg-header: rgba(250, 251, 253, 0.88);
-  --text-primary: #1B2430;
-  --text-muted: #5A677A;
-  --border-subtle: #DCE3ED;
-  --border-strong: #C4CFDF;
-  --accent-highlight: #F5B842;
-  --accent-highlight-ink: #1B2430;
-  --btn-primary-bg: #243356;
-  --btn-primary-text: #FFFFFF;
-  --btn-primary-hover: #1B2744;
-  --accent-link: #243356;
-  --code-bg: #F0F3F8;
-  --radius-card: 8px;
-  --radius-btn: 6px;
-  --radius-pill: 9999px;
-}
-
 :root[data-theme="paper"] {
   color-scheme: light;
   --bg-page: #FAF8F5;
-  --bg-gradient: none;
   --bg-surface: #FFFDF9;
   --bg-surface-muted: #F2EDE4;
   --bg-header: rgba(250, 248, 245, 0.92);
@@ -47,12 +20,14 @@
   --btn-primary-hover: #3B3536;
   --accent-link: #231F20;
   --code-bg: #F2EDE4;
+  --radius-card: 8px;
+  --radius-btn: 6px;
+  --radius-pill: 9999px;
 }
 
 :root[data-theme="oled-dark"] {
   color-scheme: dark;
   --bg-page: #000000;
-  --bg-gradient: none;
   --bg-surface: #121212;
   --bg-surface-muted: #1A1A1A;
   --bg-header: rgba(0, 0, 0, 0.9);
@@ -72,7 +47,6 @@
 :root[data-theme="cupertino-light"] {
   color-scheme: light;
   --bg-page: #F2F2F7;
-  --bg-gradient: none;
   --bg-surface: #FFFFFF;
   --bg-surface-muted: #E5E5EA;
   --bg-header: rgba(242, 242, 247, 0.9);
@@ -92,7 +66,6 @@
 :root[data-theme="cupertino-dark"] {
   color-scheme: dark;
   --bg-page: #1C1C1E;
-  --bg-gradient: none;
   --bg-surface: #2C2C2E;
   --bg-surface-muted: #3A3A3C;
   --bg-header: rgba(28, 28, 30, 0.9);
@@ -112,7 +85,6 @@
 :root[data-theme="gruvbox-light"] {
   color-scheme: light;
   --bg-page: #FBF1C7;
-  --bg-gradient: none;
   --bg-surface: #F2E5BC;
   --bg-surface-muted: #EBDBB2;
   --bg-header: rgba(251, 241, 199, 0.92);
@@ -132,7 +104,6 @@
 :root[data-theme="gruvbox-dark"] {
   color-scheme: dark;
   --bg-page: #282828;
-  --bg-gradient: none;
   --bg-surface: #3C3836;
   --bg-surface-muted: #32302F;
   --bg-header: rgba(40, 40, 40, 0.92);
@@ -169,9 +140,6 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg-page);
-  background-image: var(--bg-gradient);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   color: var(--text-primary);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
@@ -599,13 +567,33 @@ select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem 0.9rem;
 }
 
 .control-label {
   font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-primary);
+  color: color-mix(in srgb, var(--text-primary) 65%, var(--text-muted));
+}
+
+[data-font-switcher] .segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-font-switcher] [data-font-choice="literata"] {
+  font-family: "Literata", Georgia, serif;
+  font-size: 0.83rem;
+}
+
+[data-font-switcher] [data-font-choice="inter"] {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-font-switcher] [data-font-choice="atkinson"] {
+  font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .mini-reader-progress {
@@ -1332,5 +1320,9 @@ select {
   .header-controls {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .mini-reader-bar {
+    padding: 0.75rem 0.9rem;
   }
 }
