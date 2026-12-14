@@ -25,8 +25,8 @@
   };
 
   var VOICE_SOURCES = {
-    kokoro: "public/assets/audio/kokoro-tts-compressed.opus",
-    piper: "public/assets/audio/piper-tts-compressed.opus"
+    kokoro: "/public/assets/audio/kokoro-tts-compressed.opus",
+    piper: "/public/assets/audio/piper-tts-compressed.opus"
   };
 
   // 1. Theme Switcher (minimal icon/label trigger + dropdown menu)
@@ -195,7 +195,7 @@
     var activeVoice = "kokoro";
     var rafId = null;
 
-    fetch("public/assets/audio/cues.json")
+    fetch("/public/assets/audio/cues.json")
       .then(function (res) {
         if (!res.ok) throw new Error("Failed to load cues.json");
         return res.json();

@@ -1322,6 +1322,11 @@ select {
     justify-content: space-between;
   }
 
+  .theme-menu {
+    left: 0;
+    right: auto;
+  }
+
   .mini-reader-bar {
     padding: 0.75rem 0.9rem;
   }
