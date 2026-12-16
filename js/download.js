@@ -5,10 +5,111 @@
   var RELEASES_LIST_API = "https://api.github.com/repos/marceliodes/kawi/releases";
   var CACHE_KEY = "kawi-latest-release";
 
+  var linuxAssets = {
+    appimage: {
+      url: "https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-linux-x64.AppImage",
+      label: "Download AppImage",
+      sizeText: ""
+    },
+    targz: {
+      url: "https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-linux-x64.tar.gz",
+      label: "Download .tar.gz",
+      sizeText: ""
+    }
+  };
+
   function formatSize(bytes) {
     if (!bytes || typeof bytes !== "number") return "";
     var mb = bytes / (1024 * 1024);
     return "(" + mb.toFixed(1) + " MB)";
+  }
+
+  function detectPlatform() {
+    var platform = "";
+    if (navigator.userAgentData && typeof navigator.userAgentData.platform === "string") {
+      platform = navigator.userAgentData.platform;
+    }
+    var ua = navigator.userAgent || "";
+    var combined = platform + " " + ua;
+
+    if (/android/i.test(combined)) return "android";
+    if (/win/i.test(platform) || /windows/i.test(ua)) return "windows";
+    if (/linux/i.test(combined)) return "linux";
+    return "linux";
+  }
+
+  function syncLinuxDownload() {
+    var select = document.getElementById("linux-format-select");
+    var link = document.getElementById("asset-linux-primary");
+    var labelEl = document.getElementById("label-linux-primary");
+    var sizeEl = document.getElementById("size-linux-primary");
+    if (!select || !link) return;
+
+    var key = select.value === "targz" ? "targz" : "appimage";
+    var asset = linuxAssets[key];
+    link.href = asset.url;
+    if (labelEl) labelEl.textContent = asset.label;
+    if (sizeEl) sizeEl.textContent = asset.sizeText;
+  }
+
+  function initLinuxFormatSelect() {
+    var select = document.getElementById("linux-format-select");
+    if (!select) return;
+
+    select.addEventListener("change", syncLinuxDownload);
+    syncLinuxDownload();
+  }
+
+  function initPlatformSelector() {
+    var tabs = Array.prototype.slice.call(
+      document.querySelectorAll('.platform-tabs [role="tab"]')
+    );
+    if (!tabs.length) return;
+
+    function selectPlatform(platformKey, moveFocus) {
+      tabs.forEach(function (tab) {
+        var isSelected = tab.getAttribute("data-platform") === platformKey;
+        tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        tab.tabIndex = isSelected ? 0 : -1;
+        var panelId = tab.getAttribute("aria-controls");
+        var panel = document.getElementById(panelId);
+        if (panel) {
+          panel.hidden = !isSelected;
+        }
+        if (isSelected && moveFocus) {
+          tab.focus();
+        }
+      });
+      var tabList = tabs[0].closest(".segmented-control");
+      if (tabList && typeof window.kawiSyncSegmentedControl === "function") {
+        window.kawiSyncSegmentedControl(tabList);
+      }
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        selectPlatform(tab.getAttribute("data-platform"), false);
+      });
+
+      tab.addEventListener("keydown", function (e) {
+        var nextIndex = null;
+        if (e.key === "ArrowRight") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (e.key === "ArrowLeft") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (e.key === "Home") {
+          nextIndex = 0;
+        } else if (e.key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          e.preventDefault();
+          selectPlatform(tabs[nextIndex].getAttribute("data-platform"), true);
+        }
+      });
+    });
+
+    selectPlatform(detectPlatform(), false);
   }
 
   function applyRelease(release) {
@@ -32,21 +133,39 @@
     }
 
     var assets = Array.isArray(release.assets) ? release.assets : [];
-    var map = [
-      {
-        id: "asset-linux-appimage",
-        sizeId: "size-linux-appimage",
-        match: function (name) {
-          return /\.appimage$/i.test(name);
+
+    function findAsset(predicate) {
+      for (var i = 0; i < assets.length; i++) {
+        if (predicate(assets[i].name || "")) {
+          return assets[i];
         }
-      },
-      {
-        id: "asset-linux-targz",
-        sizeId: "size-linux-targz",
-        match: function (name) {
-          return /\.tar\.gz$/i.test(name);
-        }
-      },
+      }
+      return null;
+    }
+
+    var appimageAsset = findAsset(function (name) {
+      return /\.appimage$/i.test(name);
+    });
+    if (appimageAsset) {
+      if (appimageAsset.browser_download_url) {
+        linuxAssets.appimage.url = appimageAsset.browser_download_url;
+      }
+      linuxAssets.appimage.sizeText = formatSize(appimageAsset.size);
+    }
+
+    var targzAsset = findAsset(function (name) {
+      return /\.tar\.gz$/i.test(name);
+    });
+    if (targzAsset) {
+      if (targzAsset.browser_download_url) {
+        linuxAssets.targz.url = targzAsset.browser_download_url;
+      }
+      linuxAssets.targz.sizeText = formatSize(targzAsset.size);
+    }
+
+    syncLinuxDownload();
+
+    var directMap = [
       {
         id: "asset-android-apk",
         sizeId: "size-android-apk",
@@ -70,14 +189,8 @@
       }
     ];
 
-    map.forEach(function (entry) {
-      var found = null;
-      for (var i = 0; i < assets.length; i++) {
-        if (entry.match(assets[i].name || "")) {
-          found = assets[i];
-          break;
-        }
-      }
+    directMap.forEach(function (entry) {
+      var found = findAsset(entry.match);
       if (!found) return;
 
       var link = document.getElementById(entry.id);
@@ -137,7 +250,7 @@
         }
       })
       .catch(function () {
-        // Keep v0.9.0 fallback URLs intact
+        // Keep v1.0.0 fallback URLs intact
       });
   }
 
@@ -159,6 +272,8 @@
     });
   }
 
+  initPlatformSelector();
+  initLinuxFormatSelect();
   loadLatestRelease();
   initCopyButton();
 })();

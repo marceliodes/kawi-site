@@ -1,12 +1,12 @@
 # Kawi
 
-> Kawi is an open-source (AGPLv3), offline-first EPUB and PDF e-reader featuring high-fidelity MuPDF rendering, private local neural text-to-speech (Piper and Kokoro via ONNX Runtime) with sentence-level highlighting, and zero telemetry.
+> Kawi (v1.0.0) is an open-source (AGPLv3), offline-first EPUB and PDF e-reader featuring high-fidelity MuPDF rendering, private local neural text-to-speech (Piper and Kokoro via ONNX Runtime) with sentence-level highlighting, and zero telemetry.
 
 ## Core Pages
 
-- [Homepage](https://kawi.marcelio.web.id/): Product overview, interactive Kokoro and Piper TTS mini-reader demo, architecture pillars, and desktop/mobile visual showcase.
-- [Download Hub](https://kawi.marcelio.web.id/download): Latest release binaries for Linux, Android, and Windows, SHA-256 checksum verification, and build-from-source instructions.
-- [FAQ](https://kawi.marcelio.web.id/faq): Answers about privacy, offline Kokoro and Piper neural TTS, supported formats, Linux AppImage setup, and local storage.
+- [Homepage](https://kawi.marcelio.web.id/): Product overview, interactive Kokoro and Piper TTS mini-reader demo with device resource hints, architecture pillars, and desktop/mobile visual showcase.
+- [Download Hub](https://kawi.marcelio.web.id/download): Latest v1.0.0 release binaries for Linux, Android, and Windows, OS auto-detection, SHA-256 checksum verification, and build-from-source instructions.
+- [FAQ](https://kawi.marcelio.web.id/faq): Answers about privacy, manual update checks, offline Kokoro vs. Piper neural TTS, supported formats, desktop keyboard shortcuts, Android v0.9.x upgrade steps, Linux AppImage setup, and local storage.
 - [Privacy & Licensing](https://kawi.marcelio.web.id/privacy): Data handling for the Kawi app and website, third-party services, and open-source licenses (AGPLv3 and MIT).
 
 ## Source & Releases
@@ -16,9 +16,10 @@
 
 ## Key Technical Specs
 
-- **Rendering Engine**: Flutter UI paired with MuPDF via C/C++ FFI for EPUB reflow and PDF page rendering.
-- **Offline Neural TTS**: Local Piper and Kokoro voice synthesis running inside an ONNX Runtime background isolate with real-time sentence highlighting.
-- **Local-First Storage**: SQLite database via Drift for library shelf, bookmarks, and reading progress with zero accounts or cloud telemetry.
+- **Rendering Engine**: Flutter UI paired with MuPDF via C/C++ FFI for EPUB reading and PDF original layout rendering with zoom and text highlighting.
+- **Offline Neural TTS**: Local Kokoro (higher-quality, natural speech for newer devices) and Piper (lightweight and fast for older/lower-end devices) voice synthesis running inside an ONNX Runtime background isolate with real-time sentence highlighting.
+- **Desktop Keyboard Shortcuts**: Full desktop keyboard bindings for page navigation, search, bookmarks, read-aloud controls, PDF zoom, and multi-select, with a built-in cheat sheet accessible via `?` or Settings > About.
+- **Privacy & Updates**: Local-first SQLite database via Drift with zero accounts, zero telemetry, and no automatic background update checks (manual "Check for Updates" in Settings > About).
 - **Themes & Typography**: 6 reading themes (Paper, OLED Dark, Cupertino Light, Cupertino Dark, Gruvbox Light, Gruvbox Dark) and self-hosted Literata, Inter, and Atkinson Hyperlegible fonts.
 - **Supported Platforms**: Linux (`.AppImage`, `.tar.gz`), Android (`arm64-v8a` `.apk`), and Windows (portable `.zip`).
 

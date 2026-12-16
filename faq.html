@@ -55,7 +55,15 @@
         "name": "Does Kawi require an account or collect any telemetry?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Kawi works offline with no sign-up, no tracking, and no analytics. The only time it uses the internet is when you choose to download a voice model."
+          "text": "No. Kawi works offline with no sign-up, no tracking, and no analytics. The only times it connects to the internet are when you choose to download a voice model or manually tap Check for Updates in Settings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Kawi check for updates automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Kawi never checks for updates automatically in the background. You can tap Check for Updates manually at any time in Settings > About."
         }
       },
       {
@@ -87,7 +95,7 @@
         "name": "What is the difference between the Kokoro and Piper voice engines?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kokoro has a more natural, human-like voice, but it is heavier and needs more CPU and memory. Piper is much lighter and faster, which makes it better for older or low-end devices."
+          "text": "Kokoro gives higher-quality, more natural speech, though it needs more RAM and CPU, making it best on newer devices. Piper is lightweight and fast, which makes it ideal for older or lower-end devices."
         }
       },
       {
@@ -111,7 +119,23 @@
         "name": "What file formats does Kawi support, and can it open DRM-protected books (like Kindle or Kobo)?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kawi supports DRM-free EPUB and PDF files. For now, it cannot open DRM-protected books."
+          "text": "Kawi supports DRM-free EPUB and PDF files. PDFs render in their original layout with zoom and text highlighting. For now, it cannot open DRM-protected books."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Kawi support keyboard shortcuts on desktop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Desktop builds include full keyboard bindings for page navigation, search, bookmarks, read-aloud controls, PDF zoom, and multi-select. Press ? at any time (or open Settings > About) to view the built-in Keyboard Shortcuts cheat sheet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I upgrade from Android v0.9.x to v1.0.0?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v1.0.0 uses a dedicated release keystore, so Android will not install it directly over v0.9.x. Export a JSON backup in Kawi first, uninstall v0.9.x, install v1.0.0, and then import your backup."
         }
       },
       {
@@ -198,7 +222,19 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>No. Kawi works offline with no sign-up, no tracking, and no analytics. The only time it uses the internet is when you choose to download a voice model.</p>
+            <p>No. Kawi works offline with no sign-up, no tracking, and no analytics. The only times it connects to the internet are when you choose to download a voice model or manually tap "Check for Updates" in Settings.</p>
+          </div>
+        </details>
+
+        <details id="check-updates" class="faq-item">
+          <summary class="faq-question">
+            <span>Does Kawi check for updates automatically?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>No. Kawi never checks for updates automatically in the background. You can tap "Check for Updates" manually at any time in <strong>Settings &gt; About</strong>.</p>
           </div>
         </details>
 
@@ -251,7 +287,7 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Kokoro has a more natural, human-like voice, but it is heavier and needs more CPU and memory. Piper is much lighter and faster, which makes it better for older or low-end devices.</p>
+            <p>Kokoro gives higher-quality, more natural speech, though it needs more RAM and CPU, making it best on newer devices. Piper is lightweight and fast, which makes it ideal for older or lower-end devices.</p>
           </div>
         </details>
 
@@ -292,7 +328,31 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <p>Kawi supports DRM-free EPUB and PDF files. For now, it cannot open DRM-protected books.</p>
+            <p>Kawi supports DRM-free EPUB and PDF files. PDFs render in their original layout with zoom and text highlighting. For now, it cannot open DRM-protected books.</p>
+          </div>
+        </details>
+
+        <details id="keyboard-shortcuts" class="faq-item">
+          <summary class="faq-question">
+            <span>Does Kawi support keyboard shortcuts on desktop?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Yes. Desktop builds include full keyboard bindings for page navigation, search, bookmarks, read-aloud controls, PDF zoom, and multi-select. Press <code>?</code> (or open <strong>Settings &gt; About</strong>) to view the built-in Keyboard Shortcuts cheat sheet.</p>
+          </div>
+        </details>
+
+        <details id="android-upgrade" class="faq-item">
+          <summary class="faq-question">
+            <span>How do I upgrade from Android v0.9.x to v1.0.0?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>v1.0.0 uses a dedicated release keystore, so Android will not install it directly over v0.9.x. Export a JSON backup in Kawi first, uninstall v0.9.x, install v1.0.0, and then import your backup.</p>
           </div>
         </details>
 
@@ -341,7 +401,7 @@
       </div>
       <div class="faq-support-actions">
         <a class="btn btn-primary" href="https://github.com/marceliodes/kawi/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
-        <a class="btn btn-secondary" href="mailto:mda@marcelio.web.id?subject=Issue%20on%20Kawi&amp;body=Platform%20(Linux%2FAndroid%2FWindows)%3A%0AKawi%20Version%3A%20v0.9.0%0A%0AIssue%20description%3A%0A">Email Feedback</a>
+        <a class="btn btn-secondary" href="mailto:mda@marcelio.web.id?subject=Issue%20on%20Kawi&amp;body=Platform%20(Linux%2FAndroid%2FWindows)%3A%0AKawi%20Version%3A%20v1.0.0%0A%0AIssue%20description%3A%0A">Email Feedback</a>
       </div>
     </section>
   </main>

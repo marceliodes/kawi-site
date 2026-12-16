@@ -29,6 +29,11 @@
     piper: "/public/assets/audio/piper-tts-compressed.opus"
   };
 
+  var VOICE_HINTS = {
+    kokoro: "Kokoro: richer, natural voice (best on newer devices). Click Listen or any sentence.",
+    piper: "Piper: lightweight and fast (great for older devices). Click Listen or any sentence."
+  };
+
   // 1. Theme Switcher (minimal icon/label trigger + dropdown menu)
   function initThemeSwitcher() {
     var trigger = document.getElementById("theme-menu-btn");
@@ -105,6 +110,8 @@
         var active = btn.getAttribute("data-font-choice") === font;
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      var control = buttons[0].closest(".segmented-control");
+      if (control) syncSegmentedControl(control);
     }
 
     var savedFont = "literata";
@@ -187,6 +194,7 @@
     var timeEl = document.getElementById("tts-time");
     var progressFill = document.getElementById("tts-progress-fill");
     var voiceButtons = document.querySelectorAll("[data-voice]");
+    var voiceHintEl = document.getElementById("tts-voice-hint");
     var sentences = document.querySelectorAll(".tts-sentence");
 
     if (!audio || !playBtn) return;
@@ -309,10 +317,15 @@
         voiceButtons.forEach(function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-voice") === nextVoice ? "true" : "false");
         });
+        var voiceControl = btn.closest(".segmented-control");
+        if (voiceControl) syncSegmentedControl(voiceControl);
 
         audio.pause();
         audio.src = VOICE_SOURCES[nextVoice];
         audio.currentTime = 0;
+        if (voiceHintEl && VOICE_HINTS[nextVoice]) {
+          voiceHintEl.textContent = VOICE_HINTS[nextVoice];
+        }
         sentences.forEach(function (el) {
           el.classList.remove("is-active");
         });
@@ -350,7 +363,7 @@
 
   // 5. Visual Showcase Tabs
   function initShowcaseTabs() {
-    var tabs = document.querySelectorAll('[role="tab"]');
+    var tabs = document.querySelectorAll('.showcase-header [role="tab"]');
     if (!tabs.length) return;
 
     tabs.forEach(function (tab) {
@@ -367,8 +380,83 @@
         });
         var activePanel = document.getElementById(targetId);
         if (activePanel) activePanel.hidden = false;
+        var tabControl = tab.closest(".segmented-control");
+        if (tabControl) syncSegmentedControl(tabControl);
       });
     });
+  }
+
+  // 6. Sliding Pill Indicator for Segmented Controls
+  function syncSegmentedControl(control) {
+    if (!control) return;
+    var active = control.querySelector('.segmented-btn[aria-pressed="true"], .segmented-btn[aria-selected="true"]');
+    var indicator = control.querySelector(".segmented-indicator");
+    if (!active || !indicator) return;
+
+    var width = active.offsetWidth;
+    var left = active.offsetLeft;
+    if (width <= 0) return;
+
+    indicator.style.width = width + "px";
+    indicator.style.transform = "translateX(" + left + "px)";
+  }
+
+  function initSegmentedIndicators() {
+    var controls = Array.prototype.slice.call(document.querySelectorAll(".segmented-control"));
+    if (!controls.length) return;
+
+    controls.forEach(function (control) {
+      if (!control.querySelector(".segmented-indicator")) {
+        var indicator = document.createElement("span");
+        indicator.className = "segmented-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        control.insertBefore(indicator, control.firstChild);
+      }
+      control.classList.add("has-indicator");
+      syncSegmentedControl(control);
+    });
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        controls.forEach(function (control) {
+          control.classList.add("is-animated");
+        });
+      });
+    });
+
+    function syncAllWithoutAnimation() {
+      controls.forEach(function (control) {
+        control.classList.remove("is-animated");
+        syncSegmentedControl(control);
+      });
+      requestAnimationFrame(function () {
+        controls.forEach(function (control) {
+          control.classList.add("is-animated");
+        });
+      });
+    }
+
+    window.addEventListener("resize", syncAllWithoutAnimation);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllWithoutAnimation);
+    }
+  }
+
+  window.kawiSyncSegmentedControl = syncSegmentedControl;
+
+  // 7. Auto-open FAQ <details> when navigated via hash
+  function initFaqHashOpen() {
+    function openFromHash() {
+      var hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if (target && target.tagName === "DETAILS") {
+        target.open = true;
+      }
+    }
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
   }
 
   initThemeSwitcher();
@@ -376,4 +464,6 @@
   initGitHubStars();
   initMiniReader();
   initShowcaseTabs();
+  initSegmentedIndicators();
+  initFaqHashOpen();
 })();

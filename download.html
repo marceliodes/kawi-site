@@ -85,9 +85,9 @@
   <main id="main-content" class="container">
     <section class="download-hero">
       <div class="release-meta">
-        <span id="release-version" class="version-pill">v0.9.0</span>
-        <span id="release-date" class="release-date">Latest testing release</span>
-        <a id="release-notes-link" class="nav-link" href="https://github.com/marceliodes/kawi/releases/tag/v0.9.0" target="_blank" rel="noopener noreferrer">Release notes &rarr;</a>
+        <span id="release-version" class="version-pill">v1.0.0</span>
+        <span id="release-date" class="release-date">Latest stable release</span>
+        <a id="release-notes-link" class="nav-link" href="https://github.com/marceliodes/kawi/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release notes &rarr;</a>
       </div>
       <h1 class="hero-title" style="text-align: start; margin-inline: 0;">Download Kawi</h1>
       <p class="hero-lead" style="text-align: start; margin-inline: 0; margin-bottom: 0;">
@@ -96,56 +96,70 @@
     </section>
 
     <section aria-label="Platform downloads">
-      <div class="download-grid">
-        <article class="download-card">
-          <div>
-            <h2>Linux</h2>
-            <p>Easy-to-run AppImage (recommended) or portable <code>.tar.gz</code> archive for 64-bit Linux desktops.</p>
-          </div>
-          <div class="download-actions">
-            <a id="asset-linux-appimage" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-linux-x64.AppImage">
-              <span>Download AppImage</span>
-              <span class="asset-meta" id="size-linux-appimage"></span>
-            </a>
-            <a id="asset-linux-targz" class="btn btn-secondary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-linux-x64.tar.gz">
-              <span>Download .tar.gz</span>
-              <span class="asset-meta" id="size-linux-targz"></span>
-            </a>
-          </div>
-        </article>
+      <div class="download-stage">
+        <div class="segmented-control platform-tabs" role="tablist" aria-label="Choose your platform">
+          <button type="button" id="tab-linux" class="segmented-btn" role="tab" data-platform="linux" aria-selected="true" aria-controls="panel-linux">Linux</button>
+          <button type="button" id="tab-android" class="segmented-btn" role="tab" data-platform="android" aria-selected="false" aria-controls="panel-android">Android</button>
+          <button type="button" id="tab-windows" class="segmented-btn" role="tab" data-platform="windows" aria-selected="false" aria-controls="panel-windows">Windows</button>
+        </div>
 
-        <article class="download-card">
-          <div>
-            <h2>Android</h2>
-            <p>Direct installer (APK) for phones and tablets running Android 9 or newer.</p>
+        <div class="download-card download-card--single">
+          <div id="panel-linux" class="download-panel" role="tabpanel" aria-labelledby="tab-linux">
+            <div>
+              <h2>Linux</h2>
+              <p>Easy-to-run AppImage or portable <code>.tar.gz</code> archive for 64-bit Linux desktops.</p>
+            </div>
+            <div class="linux-download-row">
+              <a id="asset-linux-primary" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-linux-x64.AppImage">
+                <span id="label-linux-primary">Download AppImage</span>
+                <span class="asset-meta" id="size-linux-primary"></span>
+              </a>
+              <div class="select-wrap">
+                <select id="linux-format-select" class="format-select" aria-label="Linux package format">
+                  <option value="appimage" selected>AppImage</option>
+                  <option value="targz">Portable .tar.gz</option>
+                </select>
+                <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
           </div>
-          <div class="download-actions">
-            <a id="asset-android-apk" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-android-arm64.apk">
-              <span>Download APK (arm64)</span>
-              <span class="asset-meta" id="size-android-apk"></span>
-            </a>
-          </div>
-        </article>
 
-        <article class="download-card">
-          <div>
-            <h2>Windows</h2>
-            <p>Portable <code>.zip</code> for Windows 10 and 11. Just unzip and open, no installation needed.</p>
+          <div id="panel-android" class="download-panel" role="tabpanel" aria-labelledby="tab-android" hidden>
+            <div>
+              <h2>Android</h2>
+              <p>Direct installer (APK) for phones and tablets running Android 9 or newer.</p>
+            </div>
+            <div class="download-actions">
+              <a id="asset-android-apk" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-android-arm64.apk">
+                <span>Download APK (arm64)</span>
+                <span class="asset-meta" id="size-android-apk"></span>
+              </a>
+              <p class="download-note">Upgrading from v0.9.x? Export a backup first, then reinstall (<a href="/faq#android-upgrade">see FAQ</a>).</p>
+            </div>
           </div>
-          <div class="download-actions">
-            <a id="asset-windows-zip" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/kawi-0.9.0-windows-x64-experimental.zip">
-              <span>Download Portable .zip</span>
-              <span class="asset-meta" id="size-windows-zip"></span>
-            </a>
+
+          <div id="panel-windows" class="download-panel" role="tabpanel" aria-labelledby="tab-windows" hidden>
+            <div>
+              <h2>Windows</h2>
+              <p>Portable <code>.zip</code> for Windows 10 and 11. Just unzip and open, no installation needed.</p>
+            </div>
+            <div class="download-actions">
+              <a id="asset-windows-zip" class="btn btn-primary" href="https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-windows-x64-experimental.zip">
+                <span>Download Portable .zip</span>
+                <span class="asset-meta" id="size-windows-zip"></span>
+              </a>
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <section class="verify-box" aria-labelledby="verify-heading">
       <h2 id="verify-heading">Verify Integrity (SHA-256)</h2>
       <p>
-        Download <a id="asset-sha256" href="https://github.com/marceliodes/kawi/releases/download/v0.9.0/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> into the same folder as your archive and verify the checksum:
+        Download <a id="asset-sha256" href="https://github.com/marceliodes/kawi/releases/download/v1.0.0/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> into the same folder as your archive and verify the checksum:
       </p>
       <div class="code-row">
         <code id="sha-command">sha256sum -c SHA256SUMS</code>
