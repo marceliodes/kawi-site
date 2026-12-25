@@ -30,7 +30,7 @@
   <!-- Synchronous FOIT prevention before first paint -->
   <script>
     (function () {
-      var valid = ["paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark"];
+      var valid = ["paper", "oled-dark", "cupertino-light", "cupertino-dark", "gruvbox-light", "gruvbox-dark", "high-contrast-light", "high-contrast-dark"];
       try {
         var saved = localStorage.getItem("kawi-theme");
         var theme = valid.indexOf(saved) !== -1 ? saved : "paper";
@@ -80,6 +80,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes, Kawi is free and open source. Under the AGPLv3 license, you can use, study, share, and modify the app freely. If you modify it and share your version, you must also share your changes under the same license."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What accessibility features does Kawi include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kawi includes 8 reading themes (including 2 WCAG AAA High Contrast themes with solid, border-defined surfaces), 5 bundled fonts (Literata, Inter, Atkinson Hyperlegible, Lexend, and OpenDyslexic), letter and word spacing controls, bold body text, Reading Focus Mode, Okabe-Ito colorblind-safe highlights, Fill + Underline read-aloud cues, and frosted reader chrome with a Reduce Transparency option."
         }
       },
       {
@@ -192,6 +200,10 @@
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="cupertino-dark" aria-checked="false">Cupertino Dark</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-light" aria-checked="false">Gruvbox Light</button>
             <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="gruvbox-dark" aria-checked="false">Gruvbox Dark</button>
+            <div class="theme-menu-separator" role="separator"></div>
+            <div class="theme-menu-label" role="presentation">High Contrast (AAA)</div>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="high-contrast-light" aria-checked="false">High Contrast Light</button>
+            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="high-contrast-dark" aria-checked="false">High Contrast Dark</button>
           </div>
         </div>
 
@@ -259,6 +271,18 @@
           </summary>
           <div class="faq-answer">
             <p>Yes, Kawi is free and open source. Under the AGPLv3 license, you can use, study, share, and modify the app freely. If you modify it and share your version, you must also share your changes under the same license.</p>
+          </div>
+        </details>
+
+        <details id="accessibility" class="faq-item">
+          <summary class="faq-question">
+            <span>What accessibility features does Kawi include?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <p>Kawi includes 8 reading themes (including 2 WCAG AAA High Contrast themes with solid, border-defined surfaces), 5 bundled fonts (Literata, Inter, Atkinson Hyperlegible, Lexend, and OpenDyslexic), adjustable letter and word spacing, bold body text, Reading Focus Mode, Okabe-Ito colorblind-safe highlights, Fill + Underline read-aloud cues, and frosted reader chrome with a Reduce Transparency option.</p>
           </div>
         </details>
       </div>

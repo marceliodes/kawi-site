@@ -20,7 +20,8 @@
 - **Offline Neural TTS**: Local Kokoro (higher-quality, natural speech for newer devices) and Piper (lightweight and fast for older/lower-end devices) voice synthesis running inside an ONNX Runtime background isolate with real-time sentence highlighting.
 - **Desktop Keyboard Shortcuts**: Full desktop keyboard bindings for page navigation, search, bookmarks, read-aloud controls, PDF zoom, and multi-select, with a built-in cheat sheet accessible via `?` or Settings > About.
 - **Privacy & Updates**: Local-first SQLite database via Drift with zero accounts, zero telemetry, and no automatic background update checks (manual "Check for Updates" in Settings > About).
-- **Themes & Typography**: 6 reading themes (Paper, OLED Dark, Cupertino Light, Cupertino Dark, Gruvbox Light, Gruvbox Dark) and self-hosted Literata, Inter, and Atkinson Hyperlegible fonts.
+- **Themes & Typography**: 8 reading themes — 6 curated (Paper, OLED Dark, Cupertino Light, Cupertino Dark, Gruvbox Light, Gruvbox Dark) plus 2 WCAG AAA High Contrast themes (High Contrast Light, High Contrast Dark) — and 5 bundled self-hosted fonts (Literata, Inter, Atkinson Hyperlegible, Lexend, and OpenDyslexic).
+- **Accessibility**: Dyslexia-friendly fonts (Atkinson Hyperlegible, Lexend, OpenDyslexic), adjustable letter and word spacing, bold body text, Reading Focus Mode, Okabe-Ito colorblind-safe highlights, Fill + Underline TTS cues, and frosted reader chrome with Reduce Transparency.
 - **Supported Platforms**: Linux (`.AppImage`, `.tar.gz`), Android (`arm64-v8a` `.apk`), and Windows (portable `.zip`).
 
 ## Author & License

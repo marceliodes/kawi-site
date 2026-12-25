@@ -120,6 +120,44 @@
   --code-bg: #32302F;
 }
 
+:root[data-theme="high-contrast-light"] {
+  color-scheme: light;
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --text-primary: #000000;
+  --text-muted: #333333;
+  --border-subtle: #1A1A1A;
+  --border-strong: #000000;
+  --accent-highlight: #FFF176;
+  --accent-highlight-ink: #000000;
+  --btn-primary-bg: #003ECC;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #002E99;
+  --accent-link: #003ECC;
+  --code-bg: #FFFFFF;
+}
+
+:root[data-theme="high-contrast-dark"] {
+  color-scheme: dark;
+  --bg-page: #000000;
+  --bg-surface: #101010;
+  --bg-surface-muted: #101010;
+  --bg-header: #101010;
+  --text-primary: #FFFFFF;
+  --text-muted: #D4D4D4;
+  --border-subtle: #E5E5E5;
+  --border-strong: #FFFFFF;
+  --accent-highlight: #004B6E;
+  --accent-highlight-ink: #FFFFFF;
+  --btn-primary-bg: #FFD600;
+  --btn-primary-text: #000000;
+  --btn-primary-hover: #FFE44D;
+  --accent-link: #FFD600;
+  --code-bg: #101010;
+}
+
 /* ==========================================================================
    Base & Reset
    ========================================================================== */
@@ -169,6 +207,12 @@ select {
 
 :focus-visible {
   outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
+:root[data-theme="high-contrast-light"] :focus-visible,
+:root[data-theme="high-contrast-dark"] :focus-visible {
+  outline: 2px solid var(--btn-primary-bg);
   outline-offset: 2px;
 }
 
@@ -223,6 +267,12 @@ select {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+:root[data-theme="high-contrast-light"] .site-header,
+:root[data-theme="high-contrast-dark"] .site-header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .header-inner {
@@ -291,7 +341,9 @@ select {
   top: calc(100% + 0.4rem);
   right: 0;
   z-index: 150;
-  min-width: 11.5rem;
+  min-width: 12.75rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   padding: 0.3rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -303,6 +355,23 @@ select {
 
 .theme-menu[hidden] {
   display: none;
+}
+
+.theme-menu-separator {
+  height: 1px;
+  margin: 0.3rem 0.45rem;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.theme-menu-label {
+  padding: 0.25rem 0.65rem 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  user-select: none;
 }
 
 .theme-option {
@@ -338,6 +407,24 @@ select {
   background: var(--accent-highlight);
 }
 
+:root[data-theme="high-contrast-light"] .theme-option:hover:not([aria-checked="true"]),
+:root[data-theme="high-contrast-dark"] .theme-option:hover:not([aria-checked="true"]) {
+  background: transparent;
+  outline: 1px solid var(--border-strong);
+  outline-offset: -1px;
+}
+
+:root[data-theme="high-contrast-light"] .theme-option[aria-checked="true"],
+:root[data-theme="high-contrast-dark"] .theme-option[aria-checked="true"] {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+:root[data-theme="high-contrast-light"] .theme-option[aria-checked="true"]::after,
+:root[data-theme="high-contrast-dark"] .theme-option[aria-checked="true"]::after {
+  background: var(--btn-primary-text);
+}
+
 .segmented-control {
   position: relative;
   display: inline-flex;
@@ -349,27 +436,26 @@ select {
   gap: 2px;
 }
 
+.segmented-control.is-wrapped {
+  border-radius: var(--radius-card);
+}
+
 .segmented-indicator {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
+  top: 0;
   left: 0;
   z-index: 0;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   pointer-events: none;
-  will-change: transform, width;
-}
-
-.platform-tabs .segmented-indicator {
-  top: 3px;
-  bottom: 3px;
+  will-change: transform, width, height;
 }
 
 .segmented-control.is-animated .segmented-indicator {
   transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    width 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .segmented-btn {
@@ -402,6 +488,35 @@ select {
 .segmented-control.has-indicator .segmented-btn[aria-selected="true"] {
   background: transparent;
   border-color: transparent;
+}
+
+:root[data-theme="high-contrast-light"] .segmented-indicator,
+:root[data-theme="high-contrast-dark"] .segmented-indicator {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+
+:root[data-theme="high-contrast-light"] .segmented-btn[aria-pressed="true"],
+:root[data-theme="high-contrast-light"] .segmented-btn[aria-selected="true"],
+:root[data-theme="high-contrast-dark"] .segmented-btn[aria-pressed="true"],
+:root[data-theme="high-contrast-dark"] .segmented-btn[aria-selected="true"] {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+:root[data-theme="high-contrast-light"] .segmented-control.has-indicator .segmented-btn[aria-pressed="true"],
+:root[data-theme="high-contrast-light"] .segmented-control.has-indicator .segmented-btn[aria-selected="true"],
+:root[data-theme="high-contrast-dark"] .segmented-control.has-indicator .segmented-btn[aria-pressed="true"],
+:root[data-theme="high-contrast-dark"] .segmented-control.has-indicator .segmented-btn[aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+:root[data-theme="high-contrast-light"] .segmented-btn:hover:not([aria-pressed="true"]):not([aria-selected="true"]),
+:root[data-theme="high-contrast-dark"] .segmented-btn:hover:not([aria-pressed="true"]):not([aria-selected="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .header-nav {
@@ -628,6 +743,21 @@ select {
   font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+[data-font-switcher] [data-font-choice="lexend"] {
+  font-family: "Lexend", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8rem;
+}
+
+[data-font-switcher] [data-font-choice="opendyslexic"] {
+  font-family: "OpenDyslexic", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.75rem;
+}
+
+[data-font-switcher] {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
 .mini-reader-progress {
   height: 3px;
   width: 100%;
@@ -640,6 +770,11 @@ select {
   width: 0%;
   background: var(--accent-highlight);
   transition: width 80ms linear;
+}
+
+:root[data-theme="high-contrast-light"] .mini-reader-progress-fill,
+:root[data-theme="high-contrast-dark"] .mini-reader-progress-fill {
+  background: var(--btn-primary-bg);
 }
 
 .mini-reader-body {
@@ -661,6 +796,14 @@ select {
 
 .mini-reader-body[data-font="atkinson"] {
   font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.mini-reader-body[data-font="lexend"] {
+  font-family: "Lexend", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.mini-reader-body[data-font="opendyslexic"] {
+  font-family: "OpenDyslexic", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .reader-chapter-meta {
@@ -692,6 +835,21 @@ select {
 .tts-sentence.is-active {
   background: var(--accent-highlight);
   color: var(--accent-highlight-ink);
+}
+
+:root[data-theme="high-contrast-light"] .tts-sentence:hover:not(.is-active),
+:root[data-theme="high-contrast-dark"] .tts-sentence:hover:not(.is-active) {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:root[data-theme="high-contrast-light"] .tts-sentence.is-active,
+:root[data-theme="high-contrast-dark"] .tts-sentence.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 .mini-reader-footer {
@@ -1461,6 +1619,19 @@ select {
 
   .mini-reader-bar {
     padding: 0.75rem 0.9rem;
+  }
+
+  .reader-bar-right {
+    width: 100%;
+  }
+
+  .reader-bar-right .control-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  [data-font-switcher] {
+    border-radius: var(--radius-card);
   }
 
   .linux-download-row {

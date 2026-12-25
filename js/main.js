@@ -7,9 +7,11 @@
     "cupertino-light",
     "cupertino-dark",
     "gruvbox-light",
-    "gruvbox-dark"
+    "gruvbox-dark",
+    "high-contrast-light",
+    "high-contrast-dark"
   ];
-  var VALID_FONTS = ["literata", "inter", "atkinson"];
+  var VALID_FONTS = ["literata", "inter", "atkinson", "lexend", "opendyslexic"];
 
   var FALLBACK_CUES = {
     kokoro: [
@@ -40,18 +42,33 @@
     var menu = document.getElementById("theme-menu");
     if (!trigger || !menu) return;
 
-    var options = menu.querySelectorAll("[data-theme-choice]");
+    var options = Array.prototype.slice.call(menu.querySelectorAll(".theme-option[data-theme-choice]"));
 
     function syncActive(theme) {
       options.forEach(function (opt) {
         var active = opt.getAttribute("data-theme-choice") === theme;
         opt.setAttribute("aria-checked", active ? "true" : "false");
+        opt.tabIndex = -1;
       });
     }
 
-    function setOpen(open) {
+    function setOpen(open, focusTarget) {
       menu.hidden = !open;
       trigger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open && focusTarget && options.length) {
+        var idx = 0;
+        if (focusTarget === "checked") {
+          for (var i = 0; i < options.length; i++) {
+            if (options[i].getAttribute("aria-checked") === "true") {
+              idx = i;
+              break;
+            }
+          }
+        } else if (focusTarget === "last") {
+          idx = options.length - 1;
+        }
+        options[idx].focus();
+      }
     }
 
     var current = document.documentElement.getAttribute("data-theme") || "paper";
@@ -64,6 +81,41 @@
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
       setOpen(menu.hidden);
+    });
+
+    trigger.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setOpen(true, "first");
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setOpen(true, "last");
+      } else if ((e.key === "Enter" || e.key === " ") && menu.hidden) {
+        e.preventDefault();
+        setOpen(true, "checked");
+      }
+    });
+
+    menu.addEventListener("keydown", function (e) {
+      if (menu.hidden || !options.length) return;
+      var currentIdx = options.indexOf(document.activeElement);
+      var nextIdx = null;
+      if (e.key === "ArrowDown") {
+        nextIdx = currentIdx === -1 ? 0 : (currentIdx + 1) % options.length;
+      } else if (e.key === "ArrowUp") {
+        nextIdx = currentIdx === -1 ? options.length - 1 : (currentIdx - 1 + options.length) % options.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = options.length - 1;
+      } else if (e.key === "Tab") {
+        setOpen(false);
+        return;
+      }
+      if (nextIdx !== null) {
+        e.preventDefault();
+        options[nextIdx].focus();
+      }
     });
 
     options.forEach(function (opt) {
@@ -386,19 +438,35 @@
     });
   }
 
-  // 6. Sliding Pill Indicator for Segmented Controls
+  // 6. Sliding Pill Indicator for Segmented Controls (2D wrap-aware)
   function syncSegmentedControl(control) {
     if (!control) return;
     var active = control.querySelector('.segmented-btn[aria-pressed="true"], .segmented-btn[aria-selected="true"]');
     var indicator = control.querySelector(".segmented-indicator");
     if (!active || !indicator) return;
 
+    var buttons = control.querySelectorAll(".segmented-btn");
+    var isWrapped = false;
+    if (buttons.length > 1) {
+      var firstTop = buttons[0].offsetTop;
+      for (var i = 1; i < buttons.length; i++) {
+        if (Math.abs(buttons[i].offsetTop - firstTop) > 4) {
+          isWrapped = true;
+          break;
+        }
+      }
+    }
+    control.classList.toggle("is-wrapped", isWrapped);
+
     var width = active.offsetWidth;
+    var height = active.offsetHeight;
     var left = active.offsetLeft;
-    if (width <= 0) return;
+    var top = active.offsetTop;
+    if (width <= 0 || height <= 0) return;
 
     indicator.style.width = width + "px";
-    indicator.style.transform = "translateX(" + left + "px)";
+    indicator.style.height = height + "px";
+    indicator.style.transform = "translate(" + left + "px, " + top + "px)";
   }
 
   function initSegmentedIndicators() {
@@ -424,21 +492,37 @@
       });
     });
 
+    var syncRafId = null;
     function syncAllWithoutAnimation() {
-      controls.forEach(function (control) {
-        control.classList.remove("is-animated");
-        syncSegmentedControl(control);
-      });
-      requestAnimationFrame(function () {
+      if (syncRafId !== null) cancelAnimationFrame(syncRafId);
+      syncRafId = requestAnimationFrame(function () {
+        syncRafId = null;
         controls.forEach(function (control) {
-          control.classList.add("is-animated");
+          control.classList.remove("is-animated");
+          syncSegmentedControl(control);
+        });
+        requestAnimationFrame(function () {
+          controls.forEach(function (control) {
+            control.classList.add("is-animated");
+          });
         });
       });
     }
 
+    if (typeof ResizeObserver === "function") {
+      var ro = new ResizeObserver(syncAllWithoutAnimation);
+      controls.forEach(function (control) {
+        ro.observe(control);
+      });
+    }
     window.addEventListener("resize", syncAllWithoutAnimation);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncAllWithoutAnimation);
+    if (document.fonts) {
+      if (document.fonts.ready) {
+        document.fonts.ready.then(syncAllWithoutAnimation);
+      }
+      if (typeof document.fonts.addEventListener === "function") {
+        document.fonts.addEventListener("loadingdone", syncAllWithoutAnimation);
+      }
     }
   }
 

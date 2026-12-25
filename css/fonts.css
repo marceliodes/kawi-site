@@ -63,3 +63,35 @@
   font-display: swap;
   src: url("../public/assets/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
 }
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../public/assets/fonts/lexend-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../public/assets/fonts/lexend-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../public/assets/fonts/opendyslexic-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../public/assets/fonts/opendyslexic-700.woff2") format("woff2");
+}
