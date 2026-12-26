@@ -1,11 +1,11 @@
 # Kawi
 
-> Kawi (v1.0.0) is an open-source (AGPLv3), offline-first EPUB and PDF e-reader featuring high-fidelity MuPDF rendering, private local neural text-to-speech (Piper and Kokoro via ONNX Runtime) with sentence-level highlighting, and zero telemetry.
+> Kawi (v1.5.0) is an open-source (AGPLv3), offline-first EPUB and PDF e-reader featuring high-fidelity MuPDF rendering, private local neural text-to-speech (Piper and Kokoro via ONNX Runtime) with sentence-level highlighting, and zero telemetry.
 
 ## Core Pages
 
 - [Homepage](https://kawi.marcelio.web.id/): Product overview, interactive Kokoro and Piper TTS mini-reader demo with device resource hints, architecture pillars, and desktop/mobile visual showcase.
-- [Download Hub](https://kawi.marcelio.web.id/download): Latest v1.0.0 release binaries for Linux, Android, and Windows, OS auto-detection, SHA-256 checksum verification, and build-from-source instructions.
+- [Download Hub](https://kawi.marcelio.web.id/download): Latest v1.5.0 release binaries for Linux, Android, and Windows, OS auto-detection, SHA-256 checksum verification, and build-from-source instructions.
 - [FAQ](https://kawi.marcelio.web.id/faq): Answers about privacy, manual update checks, offline Kokoro vs. Piper neural TTS, supported formats, desktop keyboard shortcuts, Android v0.9.x upgrade steps, Linux AppImage setup, and local storage.
 - [Privacy & Licensing](https://kawi.marcelio.web.id/privacy): Data handling for the Kawi app and website, third-party services, and open-source licenses (AGPLv3 and MIT).
 

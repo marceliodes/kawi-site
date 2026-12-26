@@ -7,12 +7,12 @@
 
   var linuxAssets = {
     appimage: {
-      url: "https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-linux-x64.AppImage",
+      url: "https://github.com/marceliodes/kawi/releases/download/v1.5.0/kawi-1.5.0-linux-x64.AppImage",
       label: "Download AppImage",
       sizeText: ""
     },
     targz: {
-      url: "https://github.com/marceliodes/kawi/releases/download/v1.0.0/kawi-1.0.0-linux-x64.tar.gz",
+      url: "https://github.com/marceliodes/kawi/releases/download/v1.5.0/kawi-1.5.0-linux-x64.tar.gz",
       label: "Download .tar.gz",
       sizeText: ""
     }
@@ -250,7 +250,7 @@
         }
       })
       .catch(function () {
-        // Keep v1.0.0 fallback URLs intact
+        // Keep v1.5.0 fallback URLs intact
       });
   }
 
